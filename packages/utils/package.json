@@ -1,7 +1,6 @@
 {
   "name": "utils",
   "version": "0.0.0",
-  "main": "index.ts",
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.23.1",
     "moment-timezone": "^0.5.45",
