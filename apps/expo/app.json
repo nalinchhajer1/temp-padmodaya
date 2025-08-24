@@ -17,8 +17,7 @@
       }
     },
     "assetBundlePatterns": [
-      "../../packages/assets/**",
-      "../../packages/ui/src/FontIcon/assets/**"
+      "../../packages/ui/assets/**"
     ],
     "newArchEnabled": true,
     "experiments": {

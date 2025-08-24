@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons'
 // Use the assets from the shared packages folder
-const iconSet = require('./assets/selection.json')
+const iconSet = require('../../assets/fonts/selection.json')
 
 const CustomIcon = createIconSetFromIcoMoon(iconSet, 'icomoon', 'icomoon.ttf')
 
