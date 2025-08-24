@@ -1,2 +1,8 @@
-// Redux sagas will go here
-// Export your sagas when you migrate your code
+import { all } from 'redux-saga/effects'
+import { appSaga } from './sagas/AppSaga'
+
+export default function* rootSaga() {
+  yield all([
+    appSaga(),
+  ])
+}

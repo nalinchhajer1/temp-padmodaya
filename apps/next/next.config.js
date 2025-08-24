@@ -27,6 +27,27 @@ const withWebpack = {
       ...(config.resolve?.extensions ?? []),
     ]
 
+    // Handle Node.js globals and modules for browser compatibility
+    config.resolve.fallback = {
+      ...(config.resolve.fallback || {}),
+      fs: false,
+      path: false,
+      os: false,
+      module: false,
+    }
+
+    // Ensure global is available in browser
+    if (!config.plugins) {
+      config.plugins = []
+    }
+
+    const webpack = require('webpack')
+    config.plugins.push(
+      new webpack.ProvidePlugin({
+        process: 'process/browser',
+      })
+    )
+
     return config
   },
 }
@@ -75,6 +96,14 @@ module.exports = {
     'react-native-reanimated',
     'moti',
     'react-native-gesture-handler',
+    '@react-navigation/native',
+    '@react-navigation/stack',
+    '@react-navigation/bottom-tabs',
+    '@react-navigation/elements',
+    'react-native-screens',
+    'react-native-safe-area-context',
+    'react-native-vector-icons',
+    'react-icomoon',
   ],
 
   compiler: {

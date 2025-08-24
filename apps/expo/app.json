@@ -1,13 +1,25 @@
 {
   "expo": {
-    "name": "solito-blank",
-    "slug": "solito-blank",
+    "name": "Padmodaya Jain Calendar",
+    "slug": "padmodaya-jain-calendar",
     "version": "1.0.0",
-    "scheme": "solito-blank",
+    "scheme": "padmodaya",
     "platforms": ["ios", "android"],
+    "icon": "../../packages/assets/images/icon.png",
     "ios": {
-      "bundleIdentifier": "com.solito.blank"
+      "bundleIdentifier": "com.padmodaya.jaincalendar"
     },
+    "android": {
+      "package": "com.padmodaya.jaincalendar",
+      "adaptiveIcon": {
+        "foregroundImage": "../../packages/assets/images/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "assetBundlePatterns": [
+      "../../packages/assets/**",
+      "../../packages/ui/src/FontIcon/assets/**"
+    ],
     "newArchEnabled": true,
     "experiments": {
       "reactCanary": true,
