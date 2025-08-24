@@ -94,7 +94,6 @@ module.exports = {
     'react-native-web',
     'solito',
     'react-native-reanimated',
-    'moti',
     'react-native-gesture-handler',
     '@react-navigation/native',
     '@react-navigation/stack',
@@ -104,6 +103,13 @@ module.exports = {
     'react-native-safe-area-context',
     'react-native-vector-icons',
     'react-icomoon',
+    // Workspace packages
+    'app',
+    'navigation',
+    'state',
+    'ui', 
+    'utils',
+    'firebase-config',
   ],
 
   compiler: {

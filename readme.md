@@ -1,10 +1,8 @@
-# Blank Solito Example Monorepo 🕴
+# Padmodaya Jain Calendar 🕴
 
-```sh
-npx create-solito-app@latest my-solito-app
-```
+A cross-platform Jain calendar application built with Solito monorepo architecture.
 
-👾 [View the website](https://example.solito.dev)
+📚 **[See Developer Guide](./docs/DEVELOPER_GUIDE.md)** for complete development documentation.
 
 ## ⚡️ Instantly clone & deploy
 
@@ -19,7 +17,6 @@ While it's pretty barebones, it does a lot of the annoying config for you. The f
 ## 📦 Included packages
 
 - `solito` for cross-platform navigation
-- `moti` for animations
 - Expo SDK 53
 - Next.js 15
 - React Navigation 7
@@ -43,45 +40,55 @@ For more, see the [compatibility docs](https://solito.dev/compatibility).
 
 You can add other folders inside of `packages/` if you know what you're doing and have a good reason to.
 
-## 🏁 Start the app
+## 🏁 Quick Start
 
-- Install dependencies: `yarn`
+```bash
+# Install dependencies
+pnpm install
 
-- Next.js local dev: `yarn web`
-  - Runs `yarn next`
-- Expo local dev:
-  - First, build a dev client onto your device or simulator
-    - `cd apps/expo`
-    - Then, either `expo run:ios`, or `eas build`
-  - After building the dev client, from the root of the monorepo...
-    - `yarn native` (This runs `expo start --dev-client`)
+# Start web app (localhost:3000)
+pnpm web
 
-## 🆕 Add new dependencies
-
-### Pure JS dependencies
-
-If you're installing a JavaScript-only dependency that will be used across platforms, install it in `packages/app`:
-
-```sh
-cd packages/app
-yarn add date-fns
-cd ../..
-yarn
+# Start native app
+pnpm native
 ```
 
-### Native dependencies
+📚 **For detailed setup, architecture, and development workflow, see the [Developer Guide](./docs/DEVELOPER_GUIDE.md)**
 
-If you're installing a library with any native code, you must install it in `apps/expo`:
+## 🛠️ Technology Stack
 
-```sh
-cd apps/expo
-yarn add react-native-reanimated
+- **Package Manager**: PNPM with workspace support & central version management
+- **Web**: Next.js 15 with React 19
+- **Native**: Expo SDK 52 with React Native 0.76.9
+- **State**: Redux Toolkit + Redux Saga + Redux Persist
+- **Navigation**: React Navigation 7 (native) + Solito (web)
+- **Styling**: React Native styling + platform-specific overrides
+- **Languages**: TypeScript, internationalization support
 
-cd ../..
-yarn
+## 📦 Project Packages
+
+- **`packages/app`** - Core app provider & navigation setup
+- **`packages/navigation`** - Screen components & navigation logic  
+- **`packages/state`** - Redux store, actions, reducers, sagas
+- **`packages/ui`** - Shared UI components & themes
+- **`packages/utils`** - Shared utilities & helpers
+- **`packages/firebase`** - Firebase configuration
+
+## 🔄 Dependency Management
+
+This project uses centralized dependency management via `versions.json`:
+
+```bash
+# Add native library
+pnpm add react-native-camera --filter expo-app
+npm run deps:sync  # Sync versions across packages
+
+# Update dependencies  
+npm run deps:update
+
+# Check Expo compatibility
+npm run deps:check
 ```
-
-You can also install the native library inside of `packages/app` if you want to get autoimport for that package inside of the `app` folder. However, you need to be careful and install the _exact_ same version in both packages. If the versions mismatch at all, you'll potentially get terrible bugs. This is a classic monorepo issue. I use `lerna-update-wizard` to help with this (you don't need to use Lerna to use that lib).
 
 ## 🎙 About the creator
 

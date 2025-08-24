@@ -3,8 +3,6 @@
   "version": "0.0.0",
   "main": "index.ts",
   "dependencies": {
-    "dripsy": "^4.3.3",
-    "moti": "^0.30.0",
     "react-icomoon": "^2.1.2",
     "react-native-calendar-strip": "^2.2.6",
     "react-native-reanimated-zoom": "^0.3.3",

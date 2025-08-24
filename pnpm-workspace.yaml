@@ -1,0 +1,7 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+# Optional: Define shared dependencies
+shared-workspace-lockfile: true
+save-workspace-protocol: rolling

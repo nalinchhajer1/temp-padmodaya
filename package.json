@@ -33,18 +33,23 @@
     "typescript": "^5.4.5"
   },
   "scripts": {
-    "native": "cd apps/expo && yarn start",
-    "web": "cd apps/next && yarn dev",
-    "build:web": "cd apps/next && yarn build",
-    "android": "cd apps/expo && yarn android",
-    "ios": "cd apps/expo && yarn ios",
+    "native": "cd apps/expo && pnpm start",
+    "web": "cd apps/next && pnpm dev",
+    "build:web": "cd apps/next && pnpm build",
+    "android": "cd apps/expo && pnpm android",
+    "ios": "cd apps/expo && pnpm ios",
     "test": "jest",
     "lint": "eslint .",
     "clean": "turbo clean",
     "dev": "turbo dev",
-    "build": "turbo build"
+    "build": "turbo build",
+    "deps:check": "node scripts/check-expo-compat.js",
+    "deps:fix": "node scripts/check-expo-compat.js fix",
+    "deps:sync": "node scripts/sync-versions.js && pnpm install",
+    "deps:update": "pnpm update --latest && npm run deps:sync",
+    "migrate:pnpm": "rm -rf node_modules yarn.lock && npm install -g pnpm && pnpm install"
   },
-  "packageManager": "yarn@4.7.0",
+  "packageManager": "pnpm@9.15.0",
   "eslintConfig": {
     "extends": "next",
     "settings": {

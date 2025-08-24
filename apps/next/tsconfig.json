@@ -21,12 +21,16 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "app/*": ["../../packages/app/*"]
+      "app/*": ["../../packages/app/*"],
+      "navigation/*": ["../../packages/navigation/*"],
+      "state/*": ["../../packages/state/*"],
+      "ui/*": ["../../packages/ui/*"],
+      "utils/*": ["../../packages/utils/*"],
+      "firebase-config/*": ["../../packages/firebase/*"]
     }
   },
   "include": [
     "next-env.d.ts",
-    "app-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     "next.config.js",
