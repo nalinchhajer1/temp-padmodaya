@@ -93,4 +93,4 @@ packages.forEach(pkg => {
 });
 
 console.log('✅ Version sync complete!');
-console.log('🔄 Run: pnpm install');
+console.log('🔄 Run: yarn install');
